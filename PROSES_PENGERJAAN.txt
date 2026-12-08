@@ -1,0 +1,67 @@
+PROSES PENGERJAAN: APLIKASI LAPOR RT
+
+1. IDENTITAS
+   Pembuat : Nabila Nishfi Ramadhani
+   Tool AI : Claude Code (Anthropic)
+
+2. DESKRIPSI SINGKAT
+   Aplikasi web untuk mencatat barang Bagian Rumah Tangga RSUD dari HP.
+   Menggantikan alur lama: foto, unggah ke Google Drive, ketik ulang di
+   Spreadsheet.
+
+   Teknologi: Laravel 13, PHP 8.3, PostgreSQL, Blade, Tailwind CSS, Alpine.js.
+
+3. ALUR PERANCANGAN
+
+   a. Foto langsung tercatat
+      Di alur lama, foto dan datanya terpisah di dua tempat sehingga harus
+      dicocokkan manual. Sekarang foto adalah bagian pertama formulir dan
+      tersimpan bersama datanya dalam satu kali tekan. Chip saran nama dan
+      ruangan mengurangi ketikan, dan tombol "Simpan & foto barang berikutnya"
+      mempercepat pendataan satu ruangan.
+
+   b. Kompresi foto di sisi browser
+      Foto kamera HP bisa beberapa megabyte, sedangkan sinyal di rumah sakit
+      tidak selalu stabil. Foto diperkecil dengan Canvas (sisi terpanjang
+      1200px, JPEG 80%) sebelum dikirim. Ini juga menghemat penyimpanan.
+
+   c. Kode barang otomatis
+      Format RT-YYYYMM-0001, mulai lagi tiap bulan. Staf tidak perlu mengingat
+      nomor terakhir. Indeks unik di database dan percobaan ulang mencegah dua
+      orang mendapat nomor yang sama. Nomor barang yang dihapus tidak dipakai
+      lagi karena mungkin sudah tertempel sebagai label.
+
+   d. Seeder gambar offline
+      Gambar contoh digambar dengan PHP GD saat seeding, sehingga demo tidak
+      butuh internet dan tidak ada gambar rusak. Setiap gambar diberi tulisan
+      "FOTO CONTOH" supaya tidak dikira foto asli.
+
+4. PENYESUAIAN DARI RENCANA AWAL
+   - Laravel 13 dipakai (rencana: 11 atau 12) karena proyek dasarnya sudah 13.
+   - PostgreSQL dipakai (rencana: MySQL).
+   - Login dibuat ringkas dengan Auth bawaan Laravel. Registrasi, 2FA, dan
+     passkey dari starter kit dibuang agar tidak membingungkan staf.
+   - CSV memakai pemisah titik koma dan UTF-8 BOM agar rapi di Excel berbahasa
+     Indonesia, serta menetralkan isian yang bisa terbaca sebagai formula.
+   - Disediakan dua tombol foto (kamera dan galeri) karena atribut capture
+     membuat banyak HP langsung membuka kamera tanpa pilihan galeri.
+   - Satu catatan hanya punya satu kondisi. Unit yang rusak dicatat terpisah.
+
+5. FITUR YANG DIBANGUN
+   - Dashboard: ringkasan kondisi, pencarian instan, saringan ruangan/kondisi
+   - Catat, lihat, ubah, hapus (bisa dibatalkan)
+   - Kompresi foto dan kode otomatis
+   - Riwayat perubahan kondisi
+   - Unduh rekap CSV
+   - Label QR siap cetak
+   - Masuk cepat akun demo
+   - Foto tetap tampil tanpa "php artisan storage:link"
+   - Pesan error dalam Bahasa Indonesia
+   - Test otomatis (PHPUnit)
+
+6. VERIFIKASI
+   - 14 test lulus dengan "php artisan test" (database SQLite di memori).
+   - Pint dan PHPStan level 7 bersih.
+   - Dicoba di Chrome desktop dan pada bingkai selebar 360px.
+   - Belum dicoba di HP sungguhan (kamera asli) maupun dicetak ke printer.
+   - Belum dijalankan pada PostgreSQL asli.

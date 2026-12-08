@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../app/Enums';
+
+@theme {
+    /* Plus Jakarta Sans: drawn for Jakarta's city identity, open shapes that stay legible on small phones. */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand: #028183;
+    --color-brand-tua: #016567;
+    --color-brand-terang: #0fa69d;
+    --color-aqua: #00d4c6;
+    --color-tinta: #06302f;
+    --color-redup: #48615f;
+    --color-dasar: #f1f8f7;
+    --color-garis: #d3e7e5;
+    --color-tepi: #6e8f8c;
+
+    --color-baik: #14613a;
+    --color-baik-lembut: #e2f3e8;
+    --color-ringan: #7d4a00;
+    --color-ringan-isi: #e29a12;
+    --color-ringan-lembut: #ffefd1;
+    --color-berat: #9e1f26;
+    --color-berat-lembut: #fce6e7;
+}
+
+@layer base {
+    a[href], button, select, label[for], summary, input[type='radio'] + *, label:has(input[type='radio']) { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
+    :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+    [x-cloak] { display: none !important; }
+}
+
+@layer components {
+    .tombol {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold transition-[background-color,transform] active:translate-y-px motion-reduce:transition-none;
+    }
+    .tombol-utama { @apply bg-brand text-white hover:bg-brand-tua; }
+    .tombol-garis { @apply border border-tepi bg-white text-tinta hover:bg-dasar; }
+    .tombol-aksi { @apply bg-aqua text-tinta hover:bg-[#33e0d4]; }
+
+    .isian { @apply min-h-12 w-full rounded-xl border border-tepi bg-white px-3.5 text-base text-tinta placeholder:text-redup; }
+    .label-isian { @apply mb-1.5 block text-sm font-bold; }
+    .saran { @apply min-h-11 rounded-lg border border-garis bg-dasar px-3 text-sm font-semibold text-brand-tua hover:border-brand-terang; }
+    .panel { @apply rounded-2xl border border-garis bg-white p-4 sm:p-5; }
+
+    /* The inventory tag, with its punched hole, is the app's recurring motif. */
+    .tag-kode {
+        @apply inline-flex items-center gap-1.5 rounded-r-md rounded-l-xl border border-brand-terang bg-white py-0.5 pr-2 pl-1.5 font-mono text-xs font-semibold whitespace-nowrap text-brand-tua;
+    }
+    .tag-kode::before { content: ''; @apply size-2 rounded-full border border-brand-terang bg-dasar; }
+}
